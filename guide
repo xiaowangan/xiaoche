@@ -1,0 +1,45 @@
+export LIDAR_TYPE=A1
+export MACHINE_TYPE=JetRover_Mecanum
+xacro src/urdf/jetrover.xacro | head -30
+cat ~/xiaoche/src/urdf/jetrover.xacro
+grep -E "\$\(optenv|env " ~/xiaoche/src/urdf/jetrover.xacro
+"""
+    grep -E - 使用扩展正则表达式（支持 | 表示"或"）
+    "\$\(optenv|env " - 搜索模式：
+        \$\( - 转义后的 $(（Xacro 的变量语法）
+        optenv - 匹配 "optenv"（ROS 的可选环境变量宏）
+        | - 或;    env - 匹配 "env "（注意空格，匹配环境变量后跟空格）
+    ~/xiaoche/src/urdf/jetrover.xacro - 要搜索的 Xacro 文件
+实际会匹配的内容：
+    $(optenv ROBOT_NAME default_value)
+    env ROBOT_MODEL
+"""
+
+
+cd ~/xiaoche
+sed -i 's|f"file://{mesh_root}/"|f"{mesh_root}/"|' test.py
+sed -i "s|r'file://\[^\\\\s\"'\]*?/meshes/'|r'file:///\[^'\"]*?/meshes/'|" test.py
+"""
+操作	作用	修改方式	适用范围
+echo >>	追加内容	在文件末尾添加新行	不会影响已有内容
+sed -i "s/.../.../"	替换内容	修改文件中的匹配模式	会改变已有内容
+"""
+
+
+grep "filename" /tmp/tmpuc1f2sjk.urdf | head -5
+"""
+grep "filename" - 在文件中搜索字符串 "filename"
+/tmp/tmpuc1f2sjk.urdf - 要搜索的文件（临时目录下的 URDF 文件）
+| - 管道符，将 grep 的输出传递给下一个命令
+head -5 - 只取前5行输出
+"""
+cd ~/xiaoche
+python -c "
+import os, subprocess, re
+os.environ['MACHINE_TYPE'] = 'JetRover_Mecanum'
+os.environ['LIDAR_TYPE'] = 'A1'
+result = subprocess.run(['xacro', 'src/urdf/jetrover.xacro'], capture_output=True, text=True)
+lines = [l for l in result.stdout.splitlines() if 'filename' in l]
+for l in lines[:8]:
+    print(l)
+"
