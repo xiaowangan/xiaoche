@@ -154,7 +154,7 @@ print('nq=', model.nq, 'nv=', model.nv)
 # 6. 合并环境（地面+灯光+执行器）→ jetrover_env.xml
 # 运行之前写好的 Python 合并脚本（见上文）
 
-# 7. 启动仿真
+# 7. 启动仿真————————先激活环境
 python -c "
 import mujoco, mujoco.viewer
 model = mujoco.MjModel.from_xml_path('jetrover_env.xml')

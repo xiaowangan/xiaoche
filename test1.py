@@ -3,7 +3,7 @@ import sys
 import os
 import mujoco
 import mujoco.viewer
-
+"""注意URDF_PATH"""
 URDF_PATH = "/tmp/jetrover_mecanum.urdf"
 
 print("[1/2] 加载进 MuJoCo...")

@@ -2,6 +2,7 @@
 """
 测试脚本：将 jetrover xacro 展开为 URDF，再加载进 MuJoCo 查看
 用法：python test_mujoco.py [acker|mecanum|tank]
+注意URDF_PATH
 """
 
 import subprocess
